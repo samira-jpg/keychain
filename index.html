@@ -79,8 +79,8 @@
   /* ---------- letter ---------- */
   .art{
     width:122px;height:122px;border-radius:18px;margin:6px auto 26px;
-    object-fit:cover;display:block;
-    background:linear-gradient(145deg,#3a1d30,#5a2b3d);
+    display:none;                     /* only shown once a real photo loads */
+    background-size:cover;background-position:center;
     box-shadow:0 14px 44px rgba(0,0,0,.45);
   }
   .letter{
@@ -231,8 +231,7 @@ I love you, always. ❤️`
     const probe = new Image();
     probe.onload = () => {
       $('art').style.backgroundImage = 'url("' + CONFIG.coverSrc + '")';
-      $('art').style.backgroundSize = 'cover';
-      $('art').style.backgroundPosition = 'center';
+      $('art').style.display = 'block';
     };
     probe.src = CONFIG.coverSrc;
   }
